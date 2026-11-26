@@ -1,0 +1,24 @@
+<nav aria-label="Main navigation">
+  <ul class="nav-list">
+    <li class="nav-item">
+      <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
+        Home ▾
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="{% url 'home' %}#welcome">Welcome</a></li>
+        <li><a href="{% url 'home' %}#features">Portal Features</a></li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>
+        About ▾
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="{% url 'about' %}#purpose">Portal Purpose</a></li>
+        <li><a href="{% url 'about' %}#users">Intended Users</a></li>
+        <li><a href="{% url 'about' %}#accessibility">Accessibility</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
