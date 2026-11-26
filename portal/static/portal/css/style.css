@@ -1,10 +1,103 @@
+
+
+:root {
+  --primary-dark: #0ebb82;     
+  --primary-mid: #1d201f;     
+  --accent-gold: #f5b700;      
+  --bg-page: #eef3f1;          
+  --bg-surface: #ffffff;       
+  --text-main: #16241f;        
+  --text-muted: #455a52;       
+  --border-light: #d5e2dc;    
+}
+
+/* Base Reset & Typography */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  background-color: var(--accent-gold);
+  color: var(--primary-dark);
+  padding: 10px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+  outline: 3px solid var(--primary-dark);
+}
+
+/* Header & Brand Banner */
+header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #144d3a 100%);
+  color: #a88686;
+  padding: 18px 24px;
+  border-bottom: 4px solid var(--accent-gold);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.header-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  border-radius: 10px;
+  background-color: #ffffff;
+  padding: 5px;
+  border: 2px solid var(--accent-gold);
+  object-fit: contain;
+}
+
+.portal-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
 /* Navigation & Dropdowns */
 nav .nav-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-item {
@@ -15,46 +108,46 @@ nav .nav-list {
   display: inline-block;
   color: #ffffff;
   text-decoration: none;
-  font-weight: bold;
-  padding: 10px 16px;
-  border-radius: 6px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  background-color: #244b73;
+  background-color: var(--primary-mid);
 }
 
 .nav-link.active {
-  box-shadow: inset 0 -3px 0 #ffdb70;
+  box-shadow: inset 0 -3px 0 var(--accent-gold);
 }
 
 .nav-link:focus-visible,
 .dropdown-menu a:focus-visible {
-  outline: 3px solid #ffdb70;
+  outline: 3px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
-/* Dropdown submenu */
+/* Dropdown Submenu */
 .dropdown-menu {
   list-style: none;
-  margin: 0;
-  padding: 6px 0;
+  margin: 4px 0 0 0;
+  padding: 8px 0;
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 190px;
-  background-color: #16324f;
-  border: 1px solid #244b73;
-  border-radius: 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  min-width: 210px;
+  background-color: var(--primary-dark);
+  border: 1px solid var(--primary-mid);
+  border-top: 3px solid var(--accent-gold);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
   display: none;
   z-index: 50;
 }
 
-/* Show dropdown on hover OR keyboard focus inside */
 .nav-item:hover .dropdown-menu,
 .nav-item:focus-within .dropdown-menu {
   display: block;
@@ -64,16 +157,144 @@ nav .nav-list {
   display: block;
   color: #ffffff;
   text-decoration: none;
-  padding: 8px 16px;
+  padding: 10px 18px;
   font-size: 0.95rem;
+  transition: background-color 0.15s ease, padding-left 0.15s ease;
 }
 
 .dropdown-menu a:hover {
-  background-color: #244b73;
+  background-color: var(--primary-mid);
+  padding-left: 22px;
 }
 
-/* Mobile Responsive Navigation */
+/* Main Content Card */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 36px auto;
+  padding: 36px 40px;
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 6px 18px rgba(15, 61, 46, 0.08);
+}
+
+main:focus {
+  outline: none;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings & Text */
+h1 {
+  color: var(--primary-dark);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--accent-gold);
+}
+
+h2 {
+  color: var(--primary-mid);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--text-main);
+  font-size: 1.02rem;
+}
+
+/* Feature Cards & Lists */
+main ul {
+  padding-left: 22px;
+  margin-top: 0;
+}
+
+main li {
+  margin-bottom: 12px;
+}
+
+.feature-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.feature-list li {
+  background-color: #f6faf8;
+  border: 1px solid var(--border-light);
+  border-left: 5px solid var(--primary-dark);
+  padding: 16px 20px;
+  margin-bottom: 0;
+  border-radius: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 61, 46, 0.1);
+}
+
+.feature-list strong {
+  color: var(--primary-dark);
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.feature-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-link:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px 24px;
+  margin-top: auto;
+  font-size: 0.95rem;
+  border-top: 3px solid var(--accent-gold);
+}
+
+footer p {
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Mobile Responsive Layout */
 @media (max-width: 600px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   nav {
     width: 100%;
   }
@@ -86,14 +307,26 @@ nav .nav-list {
 
   .nav-link {
     display: block;
-    background-color: #244b73;
+    background-color: var(--primary-mid);
   }
 
   .dropdown-menu {
     position: static;
+    margin-top: 4px;
     box-shadow: none;
     border: none;
-    padding-left: 16px;
-    background-color: #1d3f63;
+    border-left: 3px solid var(--accent-gold);
+    padding-left: 12px;
+    background-color: #134a38;
+  }
+
+  main {
+    margin: 16px;
+    padding: 22px 18px;
+    width: auto;
+  }
+
+  h1 {
+    font-size: 1.55rem;
   }
 }
